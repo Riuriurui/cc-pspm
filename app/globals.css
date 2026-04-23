@@ -1,26 +1,177 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@plugin "@tailwindcss/typography";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Font variables ─────────────────────────────────────────────────────── */
 @theme inline {
+  --font-sans: var(--font-inter);
+  --font-garamond: var(--font-eb-garamond);
+  --font-mono: var(--font-geist-mono);
+
+  /* Map shadcn tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Custom brand tokens — map from CSS vars for Tailwind class usage */
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-orange: var(--accent-orange);
+  --color-surface: var(--surface);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── Light mode ─────────────────────────────────────────────────────────── */
+:root {
+  --background: #f4f1ed;
+  --foreground: #1c1916;
+  --card: #ffffff;
+  --card-foreground: #1c1916;
+  --popover: #ffffff;
+  --popover-foreground: #1c1916;
+  --primary: #7132ca;
+  --primary-foreground: #ffffff;
+  --secondary: #ede9e3;
+  --secondary-foreground: #1c1916;
+  --muted: #ede9e3;
+  --muted-foreground: #6b6560;
+  --accent: #ede9e3;
+  --accent-foreground: #1c1916;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #d6d0c8;
+  --input: #d6d0c8;
+  --ring: #7132ca;
+  --radius: 0.625rem;
+
+  /* Brand */
+  --accent-purple: #7132ca;
+  --accent-orange: #fa8112;
+  --surface: #ede9e3;
+}
+
+/* ─── Dark mode ──────────────────────────────────────────────────────────── */
+.dark {
+  --background: #1a1714;
+  --foreground: #f0ece6;
+  --card: #221f1c;
+  --card-foreground: #f0ece6;
+  --popover: #221f1c;
+  --popover-foreground: #f0ece6;
+  --primary: #9b5fe0;
+  --primary-foreground: #ffffff;
+  --secondary: #2a2722;
+  --secondary-foreground: #f0ece6;
+  --muted: #2a2722;
+  --muted-foreground: #9d9792;
+  --accent: #2a2722;
+  --accent-foreground: #f0ece6;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #2e2b27;
+  --input: #2e2b27;
+  --ring: #9b5fe0;
+
+  /* Brand */
+  --accent-purple: #9b5fe0;
+  --accent-orange: #fa8112;
+  --surface: #221f1c;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent-purple) 20%, transparent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── Typography plugin overrides ────────────────────────────────────────── */
+@layer base {
+  .prose {
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-links: var(--accent-purple);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-code: var(--accent-purple);
+    --tw-prose-pre-bg: var(--surface);
+    --tw-prose-bullets: var(--accent-purple);
+    --tw-prose-hr: var(--border);
+    --tw-prose-quotes: var(--muted-foreground);
+    --tw-prose-quote-borders: var(--accent-purple);
+
+    --tw-prose-invert-body: var(--foreground);
+    --tw-prose-invert-headings: var(--foreground);
+    --tw-prose-invert-links: var(--accent-purple);
+    --tw-prose-invert-bold: var(--foreground);
+    --tw-prose-invert-bullets: var(--accent-purple);
+    --tw-prose-invert-hr: var(--border);
+  }
 }
+
+/* ─── Custom animations ──────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease both;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-500 { animation-delay: 500ms; }
